@@ -14,9 +14,6 @@ html {
     display: flex;
     flex-direction: column;
     gap: 1px;
-    /* background-color: white;
-    width: 10px;
-    height: 10px; */
 }
 
 .square {
