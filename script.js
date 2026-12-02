@@ -1,23 +1,45 @@
 let grid = 16;
-
 let container = document.querySelector("#container");
+generateSketchPad(grid);
 
-// this first loop creates a row of grid-many divs to be placed on the screen horizontally (becasue of the 'container' id styling)
-for (let row = 0; row < grid; row++) {
-    let row = document.createElement("div");
-    row.classList.add("row");
+let btn = document.querySelector("#btn");
+btn.addEventListener("click", () => getUserInput());
 
-    // this second loop creates grid-many divs and places them inside the row (vertically, becasue of the 'row' class styling)
-    for (let col = 0; col < grid; col++) {
-        let square = document.createElement("div");
-        square.classList.add("square");
-        row.appendChild(square);
+function getUserInput() {
+    let valid = false;
+    while(!valid) {
+        grid = prompt("Enter value for sketchpad grid size. Maximum grid size is 100 squares per side.");
+        if(grid <= 100 && grid > 0) {
+            valid = true;
+        }
     }
-    container.appendChild(row);
+    clearSketchPad();
+    generateSketchPad(grid);
 }
 
-document.querySelectorAll(".square").forEach((element) => {
-    element.addEventListener("mouseover", (event) => {
-        event.target.style.backgroundColor = "orange";
+function clearSketchPad() {
+    container.replaceChildren();
+}
+
+function generateSketchPad(grid) {
+    // this first loop creates a row of grid-many divs to be placed on the screen horizontally (becasue of the 'container' id styling)
+    for (let row = 0; row < grid; row++) {
+        let row = document.createElement("div");
+        row.classList.add("row");
+
+        // this second loop creates grid-many divs and places them inside the row (vertically, becasue of the 'row' class styling)
+        for (let col = 0; col < grid; col++) {
+            let square = document.createElement("div");
+            square.classList.add("square");
+            row.appendChild(square);
+        }
+        container.appendChild(row);
+    }
+
+    document.querySelectorAll(".square").forEach((element) => {
+        element.addEventListener("mouseover", (event) => {
+            event.target.style.backgroundColor = "orange";
         });
     });
+}
+
