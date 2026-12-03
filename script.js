@@ -5,11 +5,19 @@ generateSketchPad(grid);
 let btn = document.querySelector("#btn");
 btn.addEventListener("click", () => getUserInput());
 
+// button to clear the sketch pad, keep current grid size
+let clrGrid = document.querySelector("#clr-grid");
+clrGrid.addEventListener("click", () => {
+    document.querySelectorAll(".square").forEach((element) => {
+        element.style.backgroundColor = "white";
+    });
+});
+
 function getUserInput() {
     let valid = false;
-    while(!valid) {
+    while (!valid) {
         grid = prompt("Enter value for sketchpad grid size. Maximum grid size is 100 squares per side.");
-        if(grid <= 100 && grid > 0) {
+        if (grid <= 100 && grid > 0) {
             valid = true;
         }
     }
@@ -17,6 +25,7 @@ function getUserInput() {
     generateSketchPad(grid);
 }
 
+// empty the container of all child elements
 function clearSketchPad() {
     container.replaceChildren();
 }
