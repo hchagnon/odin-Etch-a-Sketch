@@ -9,6 +9,13 @@ changeGridSize.addEventListener("click", () => getUserInput());
 let clrGrid = document.querySelector("#clr-grid");
 clrGrid.addEventListener("click", () => clearSketchPad());
 
+let defaultTiles = document.querySelector("#default-tiles");
+defaultTiles.addEventListener("click", () => {
+    container.replaceChildren();
+    clearSketchPad();
+    initializeSketchPad(gridSize);
+});
+
 let rgbTiles = document.querySelector("#rgb-tiles");
 rgbTiles.addEventListener("click", () => {
     container.replaceChildren();
