@@ -20,7 +20,14 @@ let rgbTiles = document.querySelector("#rgb-tiles");
 rgbTiles.addEventListener("click", () => {
     container.replaceChildren();
     clearSketchPad();
-    initializeSketchPad(gridSize, "rgb")
+    initializeSketchPad(gridSize, "rgb");
+});
+
+let progressiveTiles = document.querySelector("#progressive-tiles");
+progressiveTiles.addEventListener("click", () => {
+    container.replaceChildren();
+    clearSketchPad();
+    initializeSketchPad(gridSize, "progressive-darkening");
 });
 
 initializeSketchPad(gridSize, color);
@@ -62,6 +69,18 @@ function setTileColor(color) {
                     if (!event.target.classList.contains("visited")) {
                         event.target.style.backgroundColor = `rgb(${randomColor[0]}, ${randomColor[1]}, ${randomColor[2]})`;
                         event.target.classList.add("visited");
+                    }
+                });
+            });
+            break;
+        case "progressive-darkening":
+            document.querySelectorAll(".square").forEach((element) => {
+                let count = 1;
+                element.addEventListener("mouseover", (event) => {
+                    if (count <= 10) {
+                        event.target.style.backgroundColor = `rgb(0 0 0 / ${count * 10}%)`;
+                        count++;
+                        console.log(count);
                     }
                 });
             });
